@@ -5,14 +5,16 @@ A full-screen animated page: a flower heart, a flower garden, then butterflies t
 ## Run it
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app.py --server.address localhost
 ```
-Open http://localhost:8505. Refresh the page to play it again.
+Open http://localhost:8501. Refresh the page to play it again.
 
 ## Try it on a phone (same Wi-Fi)
-`.streamlit/config.toml` keeps the site on this computer only. To open it from a phone, run
-`streamlit run app.py --server.address 0.0.0.0` and open `http://<computer-ip>:8505`.
+Run `streamlit run app.py` without the address option and open `http://<computer-ip>:8501` on the phone.
 While it runs, anyone on that network can open the page and see the photo.
+
+## Streamlit Community Cloud
+Point the app at `app.py`. Do not set a port or address in `.streamlit/config.toml`: Cloud chooses them itself.
 
 ## Files
 | File | What it is |
