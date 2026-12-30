@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05041a; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #film, #sky, #gl { position: fixed; left: 0; top: 0; width: 100%; height: 100%; }
+  #sky { background: radial-gradient(90% 70% at 50% 45%, #2a1360, #0a0626 55%, #05041a 80%); }
+  #film { object-fit: cover; pointer-events: none; }
+  #wait { position: fixed; inset: 0; display: grid; place-items: center; background: #05041a; transition: opacity .6s; }
+  #wait.done { opacity: 0; pointer-events: none; }
+  #wait i { width: 16px; height: 16px; border-radius: 50%; background: #ff8fc4; box-shadow: 0 0 24px #ff8fc4; animation: beat .9s ease-in-out infinite alternate; }
+  @keyframes beat { to { transform: scale(1.7); opacity: .45; } }
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<video id="film" muted playsinline preload="auto"></video>
+<canvas id="gl"></canvas>
+<div id="wait"><i></i></div>
+<script>
+  // lets Streamlit know the page is ready (ignored when the page is hosted on its own)
+  const send = (type, data) => parent.postMessage({ isStreamlitMessage: true, type, ...data }, '*');
+  send('streamlit:componentReady', { apiVersion: 1 }); send('streamlit:setFrameHeight', { height: 700 });
+</script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
