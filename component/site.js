@@ -2,8 +2,8 @@
 // portrait from the feet up; ten seconds later the portrait breaks back into butterflies. Everything moves on the GPU, so it stays smooth.
 import * as THREE from './three.module.min.js';
 
-const PW = 1282, PH = 2212;                                  // size of the photo
-const FIG = { mid: 641, width: 919, height: 1902 };          // where she stands inside it
+const PW = 1282, PH = 2060;                                  // size of the photo (cropped above the ragged hem)
+const FIG = { mid: 641, width: 919, height: 1750 };          // where she stands inside it
 const T = { gather: 13.8, paint: 18.2, paintEnd: 21.4, burst: 21.4, leave: 31.4, filmEnd: 17.5 };     // leave = picture complete + 10 s
 const SWEEP = 2.8;                                           // seconds for the picture to break apart, head to feet
 const phone = Math.min(innerWidth, innerHeight) < 700;
